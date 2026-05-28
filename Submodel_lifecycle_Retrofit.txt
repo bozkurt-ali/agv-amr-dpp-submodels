@@ -1,0 +1,57 @@
+{
+  "name": "Lifecycle & Retrofit",
+  "typ": "Submodel",
+  "revision": "0.0.1",
+  "properties": {
+    "usage": {
+      "type": "object",
+      "properties": {
+        "total_meters_driven": { "type": "float" },
+        "total_operating_hours": { "type": "float" },
+        "utilization_rate_pct": { "type": "float" },
+        "remaining_useful_life_h": { "type": "number" }
+      }
+    },
+    "maintenance_history": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "date": { "type": "string" },
+          "type": { "type": "string" },
+          "components_replaced": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "technician_id": { "type": "string" },
+          "notes": { "type": "string" }
+        }
+      }
+    },
+    "retrofit_history": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "date": { "type": "string" },
+          "component": { "type": "string" },
+          "description": { "type": "string" },
+          "previous_component_id": { "type": "string" },
+          "new_component_id": { "type": "string" }
+        }
+      }
+    },
+    "condition": {
+      "type": "object",
+      "properties": {
+        "overall_condition": { "type": "string" },
+        "last_inspection_date": { "type": "string" },
+        "next_maintenance_due": { "type": "string" },
+        "open_issues": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+  }
+}

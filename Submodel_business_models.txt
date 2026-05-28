@@ -1,0 +1,93 @@
+{
+  "name": "Pay-per-Use",
+  "typ": "Submodel",
+  "revision": "0.0.1",
+  "properties": {
+    "contract": {
+      "type": "object",
+      "properties": {
+        "contract_id": { "type": "string" },
+        "operator_id": { "type": "string" },
+        "cost_center": { "type": "string" },
+        "billing_model": { "type": "string" },
+        "contract_start": { "type": "string" },
+        "contract_end": { "type": "string" }
+      }
+    },
+    "usage_metrics": {
+      "type": "object",
+      "properties": {
+        "billed_hours": { "type": "float" },
+        "billed_meters": { "type": "float" },
+        "billed_handlings": { "type": "integer" },
+        "utilization_rate": { "type": "float" },
+        "current_period_start": { "type": "string" },
+        "current_period_end": { "type": "string" }
+      }
+    },
+    "rates": {
+      "type": "object",
+      "properties": {
+        "cost_per_hour_euro": { "type": "float" },
+        "cost_per_meter_euro": { "type": "float" },
+        "cost_per_handling_euro": { "type": "float" },
+        "currency": { "type": "string" }
+      }
+    },
+    "billing_history": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "invoice_id": { "type": "string" },
+          "period_start": { "type": "string" },
+          "period_end": { "type": "string" },
+          "total_euro": { "type": "float" },
+          "status": { "type": "string" }
+        }
+      }
+    }
+  },
+  "operations": {
+    "get_current_usage": {
+      "description": "Returns usage metrics for the current billing period",
+      "parameters": {},
+      "response": {
+        "type": "object",
+        "properties": {
+          "hours": { "type": "float" },
+          "meters": { "type": "float" },
+          "estimated_cost_euro": { "type": "float" }
+        }
+      }
+    },
+    "get_invoice": {
+      "description": "Returns invoice details for a given billing period",
+      "parameters": {
+        "invoice_id": { "type": "string" }
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "invoice_id": { "type": "string" },
+          "period_start": { "type": "string" },
+          "period_end": { "type": "string" },
+          "line_items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "description": { "type": "string" },
+                "quantity": { "type": "float" },
+                "unit": { "type": "string" },
+                "unit_price_euro": { "type": "float" },
+                "total_euro": { "type": "float" }
+              }
+            }
+          },
+          "total_euro": { "type": "float" }
+        }
+      }
+    }
+  }
+}
